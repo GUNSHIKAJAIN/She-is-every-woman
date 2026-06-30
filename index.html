@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SHE IS EVERY WOMAN — IWD 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+/* ══ PRELOADER ══ */
+#preloader{
+  position:fixed;inset:0;z-index:999999;
+  background:#080412;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#preloader.hide{
+  animation:preExit .8s cubic-bezier(0.7,0,0.3,1) forwards;
+}
+@keyframes preExit{
+  0%{transform:scaleY(1);transform-origin:top}
+  100%{transform:scaleY(0);transform-origin:top;visibility:hidden}
+}
+
+/* animated bg glow */
+.pre-glow{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,92,53,0.25) 0%,rgba(245,200,66,0.1) 40%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%) scale(0);
+  animation:glowBurst 2.8s ease forwards;
+}
+@keyframes glowBurst{
+  0%{transform:translate(-50%,-50%) scale(0);opacity:0}
+  30%{transform:translate(-50%,-50%) scale(1.2);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(2);opacity:0.3}
+}
+/* horizontal film lines */
+.pre-lines-wrap{position:absolute;width:100%;height:100%;pointer-events:none}
+.pre-hline{
+  position:absolute;left:0;right:0;height:1px;background:rgba(245,200,66,0.15);
+  transform:scaleX(0);
+  animation:lineExpand .6s ease forwards;
+}
+.pre-hline.top{top:calc(50% - 80px);animation-delay:.1s}
+.pre-hline.bot{top:calc(50% + 80px);animation-delay:.2s}
+@keyframes lineExpand{to{transform:scaleX(1)}}
+
+/* main text */
+.pre-main{
+  position:relative;z-index:2;text-align:center;
+}
+.pre-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,11vw,10rem);
+  font-weight:700;line-height:.9;letter-spacing:-2px;
+  color:#fff;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;
+}
+.pre-line-she,.pre-line-is,.pre-line-every,.pre-line-woman{
+  display:block;transform:translateY(110%);
+  animation:lineSlide .7s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.pre-line-she   {animation-delay:.25s}
+.pre-line-is    {animation-delay:.42s;color:var(--coral)}
+.pre-line-every {animation-delay:.58s;font-style:italic}
+.pre-line-woman {animation-delay:.74s;
+  -webkit-text-stroke:1.5px rgba(255,255,255,0.6);
+  color:transparent;
+}
+@keyframes lineSlide{to{transform:translateY(0)}}
+
+/* gold bar fills up like a loading bar */
+.pre-bar-wrap{
+  width:280px;height:2px;background:rgba(255,255,255,0.08);
+  margin:32px auto 0;border-radius:2px;overflow:hidden;
+  opacity:0;animation:fadeIn2 .4s ease .9s forwards;
+}
+.pre-bar-fill{
+  height:100%;width:0;background:linear-gradient(to right,var(--coral),var(--gold));
+  border-radius:2px;
+  animation:barFill 1.4s cubic-bezier(0.4,0,0.2,1) 1s forwards;
+}
+@keyframes barFill{to{width:100%}}
+@keyframes fadeIn2{to{opacity:1}}
+
+.pre-sub{
+  font-size:0.7rem;letter-spacing:5px;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);margin-top:16px;
+  opacity:0;animation:fadeIn2 .5s ease 1.1s forwards;
+  position:relative;z-index:2;
+}
+
+/* ══ SCROLL PROGRESS BAR ══ */
+#scrollBar{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(to right, var(--coral), var(--gold), var(--green));
+  z-index:99997;border-radius:0 2px 2px 0;
+  transition:width .05s linear;
+  box-shadow:0 0 8px rgba(245,200,66,0.4);
+}
+:root{
+  --coral:#FF5C35; --gold:#F5C842; --green:#52B788;
+  --cream:#FFF8EE; --navy:#12082A; --peach:#FFCBA4;
+  --teal:#0D9488; --white:#FFFFFF; --text:#2D1B0E; --muted:#8B6F5E;
+  --mx:50%; --my:50%;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#12082A;color:#fff;overflow-x:hidden;cursor:none}
+
+/* ══ CUSTOM CURSOR ══ */
+.cursor-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+.cursor-ring{width:22px;height:22px;border:1.5px solid rgba(245,200,66,0.6);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;width:100%;z-index:9000;padding:22px 60px;display:flex;justify-content:space-between;align-items:center;transition:background .4s}
+nav.scrolled{background:rgba(18,8,42,0.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,200,66,0.1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--gold);letter-spacing:2px}
+nav ul{list-style:none;display:flex;gap:32px}
+nav a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--gold)}
+.nav-btn{background:var(--coral);color:#fff!important;padding:10px 24px;border-radius:50px;transition:transform .2s,box-shadow .2s!important}
+.nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,92,53,0.4)!important}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;padding:120px 60px 80px;
+  background:radial-gradient(ellipse 100% 80% at 60% 30%,rgba(245,200,66,0.08) 0%,transparent 60%),#12082A;
+}
+/* cursor spotlight */
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(circle 350px at var(--mx) var(--my),rgba(245,200,66,0.13),transparent 70%);
+  transition:background .05s;
+}
+/* ambient orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbPulse 8s ease-in-out infinite;pointer-events:none}
+.orb1{width:500px;height:500px;background:rgba(255,92,53,0.18);top:-150px;right:-100px;animation-delay:0s}
+.orb2{width:350px;height:350px;background:rgba(245,200,66,0.12);bottom:-80px;left:10%;animation-delay:3s}
+.orb3{width:250px;height:250px;background:rgba(82,183,136,0.1);top:40%;left:55%;animation-delay:5s}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:0.7}}
+
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(245,200,66,0.8);font-weight:600;margin-bottom:36px;
+}
+.hero-label::before,.hero-label::after{content:'';display:block;width:28px;height:1px;background:rgba(245,200,66,0.5)}
+
+/* CINEMATIC TEXT */
+.hero-h1{font-family:'Cormorant Garamond',serif;line-height:0.92;margin-bottom:32px}
+.line{display:block;overflow:hidden}
+.line-inner{
+  display:block;
+  font-size:clamp(4rem,11vw,10.5rem);
+  font-weight:700;color:#fff;
+  transform:translateY(110%);
+  animation:lineReveal 1s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.line:nth-child(1) .line-inner{animation-delay:0.3s}
+.line:nth-child(2) .line-inner{animation-delay:0.55s;color:var(--gold);font-style:italic}
+.line:nth-child(3) .line-inner{animation-delay:0.8s}
+@keyframes lineReveal{to{transform:translateY(0)}}
+
+.hero-sub{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:28px;
+  opacity:0;animation:fadeUp .8s ease 1.3s forwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-desc{font-size:1rem;color:rgba(255,255,255,0.55);line-height:1.85;max-width:460px;font-weight:300}
+.hero-desc strong{color:rgba(255,255,255,0.9);font-weight:600}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 32px;border-radius:50px;font-size:0.82rem;font-weight:700;text-decoration:none;cursor:none;border:none;font-family:'Poppins',sans-serif;transition:all .25s;letter-spacing:1px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#ffe066;transform:translateY(-3px);box-shadow:0 10px 32px rgba(245,200,66,0.35)}
+.btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.8)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+
+/* scroll indicator */
+.scroll-indicator{
+  position:absolute;bottom:40px;left:60px;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,0.35);font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;
+  opacity:0;animation:fadeUp .8s ease 1.8s forwards;
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(245,200,66,0.6),transparent);animation:scrollDrop 2s ease-in-out infinite}
+@keyframes scrollDrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ══ MARQUEE ══ */
+.marquee-wrap{background:var(--coral);overflow:hidden;padding:15px 0;position:relative;z-index:10}
+.marquee-track{display:inline-flex;animation:marquee 22s linear infinite;white-space:nowrap}
+.mi{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#fff;padding:0 30px;font-style:italic}
+.ms{color:rgba(255,255,255,0.4);padding:0 6px;font-size:0.9rem}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ══ SHARED SECTION ══ */
+.section{padding:110px 60px;position:relative}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ey-line{width:32px;height:2px;border-radius:2px}
+.ey-tag{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.sec-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,4rem);font-weight:700;line-height:1.05;margin-bottom:48px}
+
+/* ══ STATS (cream bg) ══ */
+.stats-section{background:var(--cream);color:var(--text)}
+.stats-section .ey-line{background:var(--coral)}
+.stats-section .ey-tag{color:var(--coral)}
+.stats-section .sec-h2{color:var(--navy)}
+.stats-section .sec-h2 em{color:var(--coral);font-style:italic}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1200px;margin:0 auto}
+.sblock{border-radius:28px;padding:40px 30px;transition:transform .3s,box-shadow .3s}
+.sblock:hover{transform:translateY(-8px);box-shadow:0 20px 56px rgba(0,0,0,0.14)}
+.sblock:nth-child(1){background:var(--coral);color:#fff}
+.sblock:nth-child(2){background:var(--gold);color:var(--navy)}
+.sblock:nth-child(3){background:var(--green);color:#fff}
+.sblock:nth-child(4){background:var(--navy);color:#fff}
+.sblock .icon{font-size:2.2rem;margin-bottom:14px}
+.sblock .big{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:700;line-height:1}
+.sblock .lbl{font-size:0.85rem;margin-top:10px;opacity:0.85;line-height:1.55;font-weight:500}
+
+/* ══ WOMEN WALL (off-white bg) ══ */
+.wall-section{background:#FFF4E8;color:var(--text)}
+.wall-section .ey-line{background:var(--teal)}
+.wall-section .ey-tag{color:var(--teal)}
+.wall-section .sec-h2{color:var(--navy)}
+.wall-section .sec-h2 em{color:var(--teal)}
+.wall-section .sec-h2{margin-bottom:16px}
+.wall-desc{color:var(--muted);margin-bottom:44px;font-size:0.92rem}
+.wall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+/* FLIP CARD — hover to flip, mousemove on card for tilt (separate elements = no conflict) */
+.flip-card{height:380px;perspective:1200px;cursor:none;transition:transform .12s ease}
+.flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(0.4,0.2,0.2,1)}
+.flip-card:hover .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;overflow:hidden}
+.flip-front{background:var(--navy)}
+/* Photo layer */
+.ff-photo{position:absolute;inset:0;border-radius:24px;background-size:cover;background-position:center top;transition:transform .5s ease}
+.flip-card:hover .ff-photo{transform:scale(1.04)}
+/* hover hint */
+.flip-hint{position:absolute;bottom:22px;right:22px;z-index:3;background:rgba(0,0,0,0.5);color:rgba(255,255,255,0.65);font-size:0.6rem;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;border-radius:20px;font-family:'Poppins',sans-serif;pointer-events:none}
+/* Fallback gradient shown behind photo */
+.fc1 .ff-photo{background-color:#FF5C35}
+.fc2 .ff-photo{background-color:#0D9488}
+.fc3 .ff-photo{background-color:#D4A017}
+.fc4 .ff-photo{background-color:#3D2C6E}
+.fc5 .ff-photo{background-color:#1a4a2e}
+.fc6 .ff-photo{background-color:#2C1654}
+/* Dark overlay at bottom for text readability */
+.ff-overlay{position:absolute;inset:0;border-radius:24px;background:linear-gradient(to top, rgba(10,4,22,0.92) 0%, rgba(10,4,22,0.4) 50%, transparent 100%);z-index:1}
+.flip-emoji{font-size:2rem;position:absolute;top:22px;left:22px;z-index:2;background:rgba(0,0,0,0.35);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.flip-front h3{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;color:#fff;position:relative;z-index:2;line-height:1.2}
+.flip-front .f-tag{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.65);font-weight:600;margin-bottom:6px;position:relative;z-index:2}
+/* Loading skeleton shimmer */
+.ff-photo.loading{background:linear-gradient(90deg,#1a1040 25%,#2a1a5e 50%,#1a1040 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.flip-back{background:#fff;transform:rotateY(180deg);justify-content:flex-start;padding:28px}
+.flip-back .b-tag{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--coral);font-weight:700;margin-bottom:8px}
+.flip-back h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:12px}
+.flip-back p{color:var(--muted);font-size:0.88rem;line-height:1.7;flex:1}
+.flip-back blockquote{margin-top:14px;padding:10px 14px;background:var(--cream);border-radius:10px;font-size:0.83rem;color:var(--text);font-style:italic;border-left:2px solid var(--coral)}
+
+/* ══ FULL QUOTE SECTION ══ */
+.quote-section{
+  background:linear-gradient(135deg,var(--coral) 0%,#e04420 100%);
+  padding:110px 60px;text-align:center;position:relative;overflow:hidden
+}
+.quote-section::before{content:'"\201C"';position:absolute;font-family:'Cormorant Garamond',serif;font-size:40rem;color:rgba(255,255,255,0.04);top:-120px;left:50%;transform:translateX(-50%);line-height:1;pointer-events:none}
+.quote-section blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,3.5rem);color:#fff;line-height:1.3;max-width:900px;margin:0 auto;font-style:italic;position:relative;z-index:1;min-height:2.6em}
+.quote-author{font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-top:28px;font-weight:600;position:relative;z-index:1;min-height:1.4em;transition:opacity .3s}
+/* typewriter cursor */
+.tw-cursor{display:inline-block;width:3px;height:0.85em;background:var(--gold);margin-left:3px;vertical-align:middle;animation:blink .7s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ══ PILLARS — horizontal scorecard rows (visually distinct from stats blocks) ══ */
+.pillars-section{background:var(--navy);color:#fff}
+.pillars-section .ey-line{background:var(--gold)}
+.pillars-section .ey-tag{color:var(--gold)}
+.pillars-section .sec-h2{color:#fff}
+.pillars-section .sec-h2 em{color:var(--gold)}
+.pillars-grid{display:flex;flex-direction:column;gap:2px;max-width:1100px;margin:0 auto}
+.pillar{
+  display:grid;grid-template-columns:60px 1fr auto;
+  align-items:center;gap:28px;
+  padding:28px 36px;background:rgba(255,255,255,0.03);
+  border-left:3px solid transparent;
+  transition:background .25s,border-color .25s,padding-left .25s;
+  cursor:default;position:relative;overflow:hidden;
+}
+.pillar:hover{background:rgba(255,255,255,0.07);padding-left:48px}
+.p1:hover{border-color:var(--coral)} .p2:hover{border-color:var(--gold)}
+.p3:hover{border-color:var(--green)} .p4:hover{border-color:var(--teal)}
+.p5:hover{border-color:var(--coral)} .p6:hover{border-color:#818CF8}
+.pillar-em{font-size:2rem;text-align:center;flex-shrink:0}
+.pillar-mid{flex:1}
+.pillar h3{font-size:1.02rem;font-weight:700;color:#fff;margin-bottom:4px}
+.pillar-detail{font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.6;
+  max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .4s ease,opacity .4s ease;
+}
+.pillar:hover .pillar-detail{max-height:60px;opacity:1}
+/* big stat on right */
+.pillar-stat{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:700;line-height:1;
+  white-space:nowrap;text-align:right;flex-shrink:0;
+}
+.pillar-label{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);text-align:right;margin-top:3px;
+}
+.p1 .pillar-stat{color:var(--coral)} .p2 .pillar-stat{color:var(--gold)}
+.p3 .pillar-stat{color:var(--green)} .p4 .pillar-stat{color:#5EEAD4}
+.p5 .pillar-stat{color:var(--coral)} .p6 .pillar-stat{color:#818CF8}
+.pillar-right{text-align:right}
+
+/* ══ TIMELINE (green bg) ══ */
+.timeline-section{background:#0D9488;color:#fff;padding:110px 0}
+.tl-header{padding:0 60px;margin-bottom:56px}
+.timeline-section .ey-line{background:var(--gold)}
+.timeline-section .ey-tag{color:var(--gold)}
+.timeline-section .sec-h2{color:#fff;margin-bottom:0}
+.timeline-section .sec-h2 em{color:var(--gold)}
+.tl-scroll{overflow-x:auto;padding:0 60px 40px;scrollbar-width:none}
+.tl-scroll::-webkit-scrollbar{display:none}
+.tl-row{display:flex;gap:20px;width:max-content;position:relative;align-items:flex-start}
+.tl-item{width:240px;flex-shrink:0;position:relative}
+/* image card on top */
+.tl-img{
+  width:100%;height:170px;border-radius:18px;
+  background-size:cover;background-position:center;
+  background-color:rgba(255,255,255,0.08);
+  margin-bottom:20px;position:relative;overflow:hidden;
+  transition:transform .35s;
+}
+.tl-item:hover .tl-img{transform:scale(1.03)}
+.tl-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,4,22,0.7) 0%,transparent 60%);
+  border-radius:18px;
+}
+.tl-img.tl-loading{
+  background:linear-gradient(90deg,rgba(255,255,255,0.05) 25%,rgba(255,255,255,0.12) 50%,rgba(255,255,255,0.05) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+}
+/* dot sits between image and text, centered */
+.tl-dot-wrap{display:flex;align-items:center;gap:0;margin-bottom:16px}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--gold);flex-shrink:0;box-shadow:0 0 0 3px rgba(245,200,66,0.25);transition:transform .3s}
+.tl-item:hover .tl-dot{transform:scale(1.6)}
+.tl-dot-line{flex:1;height:1px;background:rgba(255,255,255,0.15)}
+.tl-year{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:10px}
+.tl-item h4{font-size:0.92rem;font-weight:700;color:#fff;margin-bottom:7px;line-height:1.35}
+.tl-item p{font-size:0.8rem;color:rgba(255,255,255,0.55);line-height:1.65}
+/* special last card */
+.tl-item.tl-you .tl-img{
+  background:linear-gradient(135deg,rgba(245,200,66,0.2),rgba(255,92,53,0.15));
+  border:1px solid rgba(245,200,66,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+}
+.tl-hint{padding:0 60px;margin-top:8px;font-size:0.75rem;color:rgba(255,255,255,0.3);letter-spacing:1px}
+
+/* ══ PLEDGE (navy bg) ══ */
+.pledge-section{background:var(--navy);color:#fff;padding:110px 60px}
+.pledge-inner{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;max-width:1200px;margin:0 auto}
+.pledge-section .ey-line{background:var(--gold)}
+.pledge-section .ey-tag{color:var(--gold)}
+.pledge-section .sec-h2{color:#fff;margin-bottom:16px}
+.pledge-section .sec-h2 em{color:var(--gold)}
+.pledge-left p{color:rgba(255,255,255,0.5);line-height:1.85;margin-bottom:36px;font-size:0.95rem}
+.p-counts{display:flex;gap:40px}
+.pc .n{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;color:var(--gold);line-height:1}
+.pc .l{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:4px;letter-spacing:1px}
+.pledge-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:28px;padding:44px 40px;border-top:3px solid var(--gold)}
+.pledge-box h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;margin-bottom:6px}
+.pledge-box .sub{color:rgba(255,255,255,0.35);font-size:0.85rem;margin-bottom:24px}
+#pledgeInput{
+  width:100%;padding:16px 20px;background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.15);border-radius:14px;
+  font-size:0.92rem;color:#fff;font-family:'Poppins',sans-serif;
+  outline:none;margin-bottom:14px;transition:border-color .2s;
+}
+#pledgeInput:focus{border-color:var(--gold)}
+#pledgeInput::placeholder{color:rgba(255,255,255,0.25)}
+.pledge-btn{
+  width:100%;padding:16px;background:var(--gold);color:var(--navy);
+  border:none;border-radius:14px;font-size:0.82rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;cursor:none;
+  font-family:'Poppins',sans-serif;transition:all .25s
+}
+.pledge-btn:hover{background:#ffe066;transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,200,66,0.25)}
+.pledge-list{margin-top:22px;max-height:220px;overflow-y:auto}
+.pledge-list::-webkit-scrollbar{width:3px}
+.pledge-list::-webkit-scrollbar-thumb{background:rgba(245,200,66,0.4);border-radius:2px}
+.pledge-item{padding:11px 14px;margin-bottom:8px;background:rgba(255,255,255,0.05);border-radius:10px;font-size:0.87rem;color:rgba(255,255,255,0.7);border-left:2px solid var(--gold);animation:fadeUp2 .4s ease}
+@keyframes fadeUp2{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ FOOTER ══ */
+footer{background:#0A0416;padding:70px 60px 40px;position:relative;overflow:hidden}
+.f-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.f-orb1{width:400px;height:400px;background:rgba(255,92,53,0.07);top:-150px;right:-80px}
+.f-orb2{width:280px;height:280px;background:rgba(82,183,136,0.06);bottom:-100px;left:-60px}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:60px;position:relative;z-index:1}
+.f-brand .logo{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:#fff;font-style:italic;line-height:1}
+.f-brand .logo span{color:var(--gold)}
+.f-brand p{color:rgba(255,255,255,0.3);font-size:0.82rem;margin-top:10px}
+.f-links h4{color:var(--gold);font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+.f-links a{display:block;color:rgba(255,255,255,0.4);font-size:0.88rem;margin-bottom:9px;text-decoration:none;transition:color .2s}
+.f-links a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+.footer-bottom p{color:rgba(255,255,255,0.2);font-size:0.78rem}
+.footer-bottom strong{color:rgba(245,200,66,0.7)}
+
+/* ══ CONFETTI ══ */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:99990}
+
+/* ══ REVEAL ══ */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-36px);transition:opacity .75s ease,transform .75s ease}
+.reveal-l.show{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(36px);transition:opacity .75s ease,transform .75s ease}
+.reveal-r.show{opacity:1;transform:translateX(0)}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1024px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .pillars-grid{grid-template-columns:1fr 1fr}
+  .pledge-inner{grid-template-columns:1fr;gap:48px}
+}
+@media(max-width:700px){
+  nav{padding:16px 20px} nav ul{display:none}
+  .section,.stats-section,.wall-section,.pillars-section,.quote-section,.pledge-section{padding:70px 22px}
+  .hero{padding:90px 22px 60px}
+  .stats-grid{grid-template-columns:1fr}
+  .pillars-grid{grid-template-columns:1fr}
+  .wall-grid{grid-template-columns:1fr}
+  .tl-header,.tl-scroll,.tl-hint{padding-left:22px;padding-right:22px}
+  footer{padding:50px 22px 32px}
+  .footer-top{flex-direction:column}
+  .cursor-dot,.cursor-ring{display:none}
+  body{cursor:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-glow"></div>
+  <div class="pre-lines-wrap">
+    <div class="pre-hline top"></div>
+    <div class="pre-hline bot"></div>
+  </div>
+  <div class="pre-main">
+    <div class="pre-big">
+      <span class="pre-line-she">SHE</span>
+      <span class="pre-line-is">IS</span>
+      <span class="pre-line-every">Every</span>
+      <span class="pre-line-woman">Woman.</span>
+    </div>
+    <div class="pre-bar-wrap"><div class="pre-bar-fill"></div></div>
+  </div>
+  <div class="pre-sub">International Women's Day · 2026</div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scrollBar"></div>
+
+<canvas id="confetti"></canvas>
+<div class="cursor-dot" id="dot"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">SheIs</div>
+  <ul>
+    <li><a href="#wall">Women</a></li>
+    <li><a href="#pillars">Values</a></li>
+    <li><a href="#timeline">History</a></li>
+    <li><a href="#pledge" class="nav-btn">Pledge</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-content">
+    <div class="hero-label">International Women's Day · 2026 · Give To Gain</div>
+    <h1 class="hero-h1">
+      <span class="line"><span class="line-inner">She Is</span></span>
+      <span class="line"><span class="line-inner">Every</span></span>
+      <span class="line"><span class="line-inner">Woman.</span></span>
+    </h1>
+    <div class="hero-sub">
+      <p class="hero-desc">From laboratories to legislatures, from garages to galaxies — women have always been the <strong>architects of a better world</strong>. Today, we celebrate every single one of them.</p>
+      <div class="hero-actions">
+        <a href="#wall" class="btn btn-gold">Meet the Women ✦</a>
+        <a href="#pledge" class="btn btn-ghost">Take a Pledge</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="mi">Fearless</span><span class="ms">✦</span>
+    <span class="mi">Brilliant</span><span class="ms">✦</span>
+    <span class="mi">Unstoppable</span><span class="ms">✦</span>
+    <span class="mi">Radiant</span><span class="ms">✦</span>
+    <span class="mi">Infinite</span><span class="ms">✦</span>
+    <span class="mi">Powerful</span><span class="ms">✦</span>
+    <span class="mi">Fearless</span><span class="ms">✦</span>
+    <span class="mi">Brilliant</span><span class="ms">✦</span>
+    <span class="mi">Unstoppable</span><span class="ms">✦</span>
+    <span class="mi">Radiant</span><span class="ms">✦</span>
+    <span class="mi">Infinite</span><span class="ms">✦</span>
+    <span class="mi">Powerful</span><span class="ms">✦</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section section">
+  <div class="eyebrow reveal"><div class="ey-line" style="background:var(--coral)"></div><span class="ey-tag" style="color:var(--coral)">The Reality</span></div>
+  <h2 class="sec-h2 reveal" style="color:var(--navy)">Numbers That Demand <em>Change</em></h2>
+  <div class="stats-grid">
+    <div class="sblock reveal"><div class="icon">🌍</div><div class="big" data-t="50">0<span>%</span></div><div class="lbl">of the world is women — yet only 26% of parliaments represent them</div></div>
+    <div class="sblock reveal"><div class="icon">📚</div><div class="big" data-t="130">0<span>M</span></div><div class="lbl">girls still denied access to education around the world</div></div>
+    <div class="sblock reveal"><div class="icon">💼</div><div class="big" data-t="82">0<span>¢</span></div><div class="lbl">earned by women for every $1 men earn for the same work</div></div>
+    <div class="sblock reveal"><div class="icon">🚀</div><div class="big" data-t="12">$0<span>T</span></div><div class="lbl">added to global GDP if women matched men in the workforce</div></div>
+  </div>
+</section>
+
+<!-- WOMEN WALL -->
+<section class="wall-section section" id="wall">
+  <div class="eyebrow reveal"><div class="ey-line"></div><span class="ey-tag">Changemakers</span></div>
+  <h2 class="sec-h2 reveal">Women Who <em>Rewrote</em> History</h2>
+  <p class="wall-desc reveal">Hover over each card to discover her story ✦</p>
+  <div class="wall-grid" id="womenWall">
+    <div class="flip-card reveal fc1" data-wiki="Katherine_Johnson">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="ff-photo loading" id="photo-0"></div>
+          <div class="ff-overlay"></div>
+          <div class="flip-emoji">🚀</div>
+          <div class="f-tag">Science · USA</div>
+          <h3>Katherine Johnson</h3>
+        </div>
+        <div class="flip-back"><div class="b-tag">NASA Mathematician · 1918–2020</div><h3>Katherine Johnson</h3><p>Her orbital calculations sent humans to the moon. John Glenn refused to fly unless she personally verified the numbers — a Black woman who made the impossible routine.</p><blockquote>"You are no better than anyone else, and no one is better than you."</blockquote></div>
+      </div>
+    </div>
+    <div class="flip-card reveal fc2" data-wiki="Malala_Yousafzai">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="ff-photo loading" id="photo-1"></div>
+          <div class="ff-overlay"></div>
+          <div class="flip-emoji">📚</div>
+          <div class="f-tag">Activism · Pakistan</div>
+          <h3>Malala Yousafzai</h3>
+        </div>
+        <div class="flip-back"><div class="b-tag">Nobel Laureate · Born 1997</div><h3>Malala Yousafzai</h3><p>Shot at 15 for going to school. She survived to become the youngest Nobel Peace Prize winner and the world's most powerful voice for girls' education.</p><blockquote>"One child, one teacher, one book, one pen can change the world."</blockquote></div>
+      </div>
+    </div>
+    <div class="flip-card reveal fc3" data-wiki="Kiran_Mazumdar-Shaw">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="ff-photo loading" id="photo-2"></div>
+          <div class="ff-overlay"></div>
+          <div class="flip-emoji">🔬</div>
+          <div class="f-tag">Business · India</div>
+          <h3>Kiran Mazumdar-Shaw</h3>
+        </div>
+        <div class="flip-back"><div class="b-tag">Biotech Pioneer · Born 1953</div><h3>Kiran Mazumdar-Shaw</h3><p>Rejected by every bank, she started Biocon from a garage with ₹10,000. Today she's India's richest self-made woman and a global healthcare icon.</p><blockquote>"Never let rejection be the end of your story."</blockquote></div>
+      </div>
+    </div>
+    <div class="flip-card reveal fc4" data-wiki="Rosa_Parks">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="ff-photo loading" id="photo-3"></div>
+          <div class="ff-overlay"></div>
+          <div class="flip-emoji">✊</div>
+          <div class="f-tag">Civil Rights · USA</div>
+          <h3>Rosa Parks</h3>
+        </div>
+        <div class="flip-back"><div class="b-tag">Civil Rights Icon · 1913–2005</div><h3>Rosa Parks</h3><p>One woman. One refusal to give up her bus seat. A quiet, dignified act of defiance that sparked the Montgomery Bus Boycott and changed history forever.</p><blockquote>"When one's mind is made up, it diminishes fear."</blockquote></div>
+      </div>
+    </div>
+    <div class="flip-card reveal fc5" data-wiki="Marie_Curie">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="ff-photo loading" id="photo-4"></div>
+          <div class="ff-overlay"></div>
+          <div class="flip-emoji">⚗️</div>
+          <div class="f-tag">Science · Poland/France</div>
+          <h3>Marie Curie</h3>
+        </div>
+        <div class="flip-back"><div class="b-tag">Nobel Laureate · 1867–1934</div><h3>Marie Curie</h3><p>The only person to win Nobel Prizes in two different sciences — Physics and Chemistry. She redefined what was possible in science, and in life, for every woman who followed.</p><blockquote>"Nothing in life is to be feared, only to be understood."</blockquote></div>
+      </div>
+    </div>
+    <div class="flip-card reveal fc6" data-wiki="Ada_Lovelace">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="ff-photo loading" id="photo-5"></div>
+          <div class="ff-overlay"></div>
+          <div class="flip-emoji">💻</div>
+          <div class="f-tag">Technology · England</div>
+          <h3>Ada Lovelace</h3>
+        </div>
+        <div class="flip-back"><div class="b-tag">World's First Programmer · 1815–1852</div><h3>Ada Lovelace</h3><p>In 1843, she wrote the world's first computer algorithm — a century before the computer was invented. The entire digital world you live in traces back to her vision.</p><blockquote>"The more I study, the more insatiable I feel my genius to be."</blockquote></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE (typewriter) -->
+<div class="quote-section">
+  <blockquote id="twQuote">"<span id="twText"></span><span class="tw-cursor"></span>"</blockquote>
+  <div class="quote-author" id="twAuthor"></div>
+</div>
+
+<!-- PILLARS -->
+<section class="pillars-section section" id="pillars">
+  <div class="eyebrow reveal"><div class="ey-line"></div><span class="ey-tag">Why It Matters</span></div>
+  <h2 class="sec-h2 reveal">Six Pillars of <em>Her Power</em></h2>
+  <div class="pillars-grid">
+    <div class="pillar p1 reveal">
+      <div class="pillar-em">📚</div>
+      <div class="pillar-mid"><h3>Education</h3><p class="pillar-detail">130 million girls are denied an education today. Every extra year of school increases a girl's earnings by up to 25%.</p></div>
+      <div class="pillar-right"><div class="pillar-stat">130M</div><div class="pillar-label">Girls out of school</div></div>
+    </div>
+    <div class="pillar p2 reveal">
+      <div class="pillar-em">💼</div>
+      <div class="pillar-mid"><h3>Economic Equality</h3><p class="pillar-detail">Women earn 82 cents for every dollar a man earns for the same work. The gap is wider for women of colour.</p></div>
+      <div class="pillar-right"><div class="pillar-stat">82¢</div><div class="pillar-label">Per man's $1</div></div>
+    </div>
+    <div class="pillar p3 reveal">
+      <div class="pillar-em">🏛️</div>
+      <div class="pillar-mid"><h3>Political Voice</h3><p class="pillar-detail">Only 26% of parliamentarians worldwide are women. Real democracy should look like the world it governs.</p></div>
+      <div class="pillar-right"><div class="pillar-stat">26%</div><div class="pillar-label">In parliaments</div></div>
+    </div>
+    <div class="pillar p4 reveal">
+      <div class="pillar-em">🔬</div>
+      <div class="pillar-mid"><h3>STEM & Innovation</h3><p class="pillar-detail">Women make up just 28% of STEM workers globally — yet when they enter the field, they drive breakthroughs.</p></div>
+      <div class="pillar-right"><div class="pillar-stat">28%</div><div class="pillar-label">Of STEM workforce</div></div>
+    </div>
+    <div class="pillar p5 reveal">
+      <div class="pillar-em">🛡️</div>
+      <div class="pillar-mid"><h3>Safety & Health</h3><p class="pillar-detail">736 million women have experienced physical or sexual violence. Safety is not a privilege — it is a baseline right.</p></div>
+      <div class="pillar-right"><div class="pillar-stat">1 in 3</div><div class="pillar-label">Face violence</div></div>
+    </div>
+    <div class="pillar p6 reveal">
+      <div class="pillar-em">🤝</div>
+      <div class="pillar-mid"><h3>Allyship</h3><p class="pillar-detail">Gender parity could add $12 trillion to global GDP. Equality is not just right — it's the smartest economic decision on earth.</p></div>
+      <div class="pillar-right"><div class="pillar-stat">+$12T</div><div class="pillar-label">GDP gain</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="tl-header">
+    <div class="eyebrow reveal"><div class="ey-line"></div><span class="ey-tag">History</span></div>
+    <h2 class="sec-h2 reveal">Milestones That <em>Changed</em> Everything</h2>
+  </div>
+  <div class="tl-scroll" id="tlScroll">
+    <div class="tl-row">
+      <div class="tl-item reveal">
+        <div class="tl-img tl-loading" id="tl-0"><div class="tl-img-overlay"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-year">1903</div>
+        <h4>Marie Curie wins Nobel Prize in Physics</h4>
+        <p>First woman ever to win a Nobel Prize — then wins a second in Chemistry. Still unmatched.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-img tl-loading" id="tl-1"><div class="tl-img-overlay"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-year">1911</div>
+        <h4>First International Women's Day</h4>
+        <p>Over one million people rally across Europe demanding rights for women — a movement is born.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-img tl-loading" id="tl-2"><div class="tl-img-overlay"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-year">1920</div>
+        <h4>Women gain the vote in USA</h4>
+        <p>After 72 years of organized struggle, the 19th Amendment passes. Democracy gets a little more democratic.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-img tl-loading" id="tl-3"><div class="tl-img-overlay"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-year">1963</div>
+        <h4>First woman in space</h4>
+        <p>Valentina Tereshkova orbits Earth 48 times — a factory worker turned Soviet cosmonaut legend.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-img tl-loading" id="tl-4"><div class="tl-img-overlay"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-year">1979</div>
+        <h4>UN adopts CEDAW</h4>
+        <p>The global bill of rights for women becomes international law, ratified by 189 countries.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-img tl-loading" id="tl-5"><div class="tl-img-overlay"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-year">2014</div>
+        <h4>Malala wins Nobel Peace Prize</h4>
+        <p>At 17, the youngest Nobel laureate ever accepts on behalf of every girl denied an education.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-img tl-loading" id="tl-6"><div class="tl-img-overlay"></div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-year">2017</div>
+        <h4>#MeToo — a global reckoning</h4>
+        <p>12 million uses in 24 hours on Facebook. Women broke their silence — and the world had to listen.</p>
+      </div>
+      <div class="tl-item tl-you reveal">
+        <div class="tl-img" id="tl-7">✨</div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-year">2026</div>
+        <h4>The story continues — with you</h4>
+        <p>Every generation inherits the fight and advances it. The women of tomorrow are watching what we do today.</p>
+      </div>
+    </div>
+  </div>
+  <p class="tl-hint reveal">← Drag or scroll to explore →</p>
+</section>
+
+<!-- PLEDGE -->
+<section class="pledge-section" id="pledge">
+  <div class="pledge-inner">
+    <div class="pledge-left">
+      <div class="eyebrow reveal"><div class="ey-line"></div><span class="ey-tag">Take Action</span></div>
+      <h2 class="sec-h2 reveal">Your Promise <em>Matters.</em></h2>
+      <p class="reveal">Words become commitments. Commitments become action. Action becomes the change future generations inherit. Write your pledge — and mean it.</p>
+      <div class="p-counts reveal">
+        <div class="pc"><div class="n" id="pledgeNum">3</div><div class="l">Pledges made</div></div>
+        <div class="pc"><div class="n">189</div><div class="l">Countries celebrating</div></div>
+      </div>
+    </div>
+    <div class="pledge-box reveal">
+      <h3>I commit to...</h3>
+      <p class="sub">Your pledge appears on the wall instantly. Make it count. ✦</p>
+      <input type="text" id="pledgeInput" placeholder="e.g. I will amplify women's voices in every room I'm in..." maxlength="130"/>
+      <button class="pledge-btn" id="pledgeBtn">Submit My Pledge ✦</button>
+      <div class="pledge-list" id="pledgeList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-orb f-orb1"></div>
+  <div class="f-orb f-orb2"></div>
+  <div class="footer-top">
+    <div class="f-brand">
+      <div class="logo"><span>She</span> Is Every Woman</div>
+      <p>International Women's Day 2026 · INSPIRA · IEEE WIE</p>
+    </div>
+    <div class="f-links">
+      <h4>Explore</h4>
+      <a href="#wall">Changemakers</a>
+      <a href="#pillars">Values</a>
+      <a href="#timeline">History</a>
+      <a href="#pledge">Pledge</a>
+    </div>
+    <div class="f-links">
+      <h4>About</h4>
+      <a href="#">IEEE Student Branch</a>
+      <a href="#">WIE TMU</a>
+      <a href="#">INSPIRA 2026</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Built with AI · <strong>INSPIRA 2026</strong> · Teerthanker Mahaveer University, Moradabad</p>
+    <p>Every woman's story deserves to be told.</p>
+  </div>
+</footer>
+
+<script>
+// ══ CURSOR ══
+const dot=document.getElementById('dot'), ring=document.getElementById('ring');
+let rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  dot.style.left=e.clientX+'px'; dot.style.top=e.clientY+'px';
+  rx+=(e.clientX-rx)*.1; ry+=(e.clientY-ry)*.1;
+  document.querySelector('.hero').style.setProperty('--mx',e.clientX+'px');
+  document.querySelector('.hero').style.setProperty('--my',e.clientY+'px');
+});
+(function animRing(){ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.querySelectorAll('a,button,.flip-card,.sblock,.pillar,.tl-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{dot.style.width='5px';dot.style.height='5px';ring.style.width='40px';ring.style.height='40px'});
+  el.addEventListener('mouseleave',()=>{dot.style.width='8px';dot.style.height='8px';ring.style.width='22px';ring.style.height='22px'});
+});
+
+// ══ TIMELINE IMAGE LOADER (Wikipedia REST API) ══
+const tlSlugs = [
+  'Marie_Curie',
+  'International_Women%27s_Day',
+  'Women%27s_suffrage_in_the_United_States',
+  'Valentina_Tereshkova',
+  'Convention_on_the_Elimination_of_All_Forms_of_Discrimination_Against_Women',
+  'Malala_Yousafzai',
+  'MeToo_movement'
+  // index 7 is the "2026 - you" card, no fetch needed
+];
+tlSlugs.forEach((slug, i) => {
+  fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`)
+    .then(r => r.json())
+    .then(data => {
+      const el = document.getElementById(`tl-${i}`);
+      if (!el) return;
+      const src = data.thumbnail?.source || data.originalimage?.source;
+      if (src) {
+        const img = new Image();
+        img.onload = () => {
+          el.style.backgroundImage = `url('${src}')`;
+          el.classList.remove('tl-loading');
+        };
+        img.onerror = () => el.classList.remove('tl-loading');
+        img.src = src;
+      } else {
+        el.classList.remove('tl-loading');
+      }
+    })
+    .catch(() => {
+      const el = document.getElementById(`tl-${i}`);
+      if (el) el.classList.remove('tl-loading');
+    });
+});
+
+// ══ WIKIPEDIA PHOTO LOADER ══
+// Fetches real Wikipedia thumbnail for each woman via the REST API (CORS-enabled)
+const wikiSlugs = [
+  'Katherine_Johnson',
+  'Malala_Yousafzai',
+  'Kiran_Mazumdar-Shaw',
+  'Rosa_Parks',
+  'Marie_Curie',
+  'Ada_Lovelace'
+];
+wikiSlugs.forEach((slug, i) => {
+  fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`)
+    .then(r => r.json())
+    .then(data => {
+      const photoEl = document.getElementById(`photo-${i}`);
+      if (!photoEl) return;
+      const src = data.thumbnail?.source || data.originalimage?.source;
+      if (src) {
+        // preload image, then apply
+        const img = new Image();
+        img.onload = () => {
+          photoEl.style.backgroundImage = `url('${src}')`;
+          photoEl.classList.remove('loading');
+        };
+        img.onerror = () => photoEl.classList.remove('loading');
+        img.src = src;
+      } else {
+        photoEl.classList.remove('loading');
+      }
+    })
+    .catch(() => {
+      const photoEl = document.getElementById(`photo-${i}`);
+      if (photoEl) photoEl.classList.remove('loading');
+    });
+});
+
+// ══ NAV SCROLL ══
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>60));
+
+// ══ SCROLL REVEAL ══
+const allReveal=document.querySelectorAll('.reveal,.reveal-l,.reveal-r');
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('show'),i*60)});
+},{threshold:0.1});
+allReveal.forEach(el=>revObs.observe(el));
+
+// ══ STAT COUNTERS (replay every time section enters viewport) ══
+document.querySelectorAll('.big[data-t]').forEach(el=>{
+  const target=+el.dataset.t;
+  const prefix=el.textContent.includes('$')?'$':'';
+  const suffix=el.querySelector('span')?.outerHTML||'';
+  let timer=null, active=false;
+  function runCounter(){
+    if(timer)clearInterval(timer);
+    let curr=0; const step=Math.max(1,Math.ceil(target/75));
+    timer=setInterval(()=>{curr=Math.min(curr+step,target);el.innerHTML=prefix+curr+suffix;if(curr>=target)clearInterval(timer)},18);
+  }
+  new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting && !active){active=true;runCounter();}
+    else if(!entries[0].isIntersecting){active=false;el.innerHTML=prefix+'0'+suffix;}
+  },{threshold:0.5}).observe(el);
+});
+
+// ══ PILLAR STAT COUNTERS (replay on scroll) ══
+document.querySelectorAll('.pillar-stat[data-count]').forEach(el=>{
+  const raw=el.dataset.count, suffix=el.dataset.suffix||'', prefix=el.dataset.prefix||'';
+  const target=parseFloat(raw);
+  let timer=null,active=false;
+  function run(){
+    if(timer)clearInterval(timer);
+    let curr=0;const step=Math.max(0.1,target/60);
+    timer=setInterval(()=>{
+      curr=Math.min(curr+step,target);
+      el.textContent=prefix+(Number.isInteger(target)?Math.floor(curr):curr.toFixed(1))+suffix;
+      if(curr>=target)clearInterval(timer);
+    },20);
+  }
+  new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting&&!active){active=true;run();}
+    else if(!entries[0].isIntersecting){active=false;el.textContent=prefix+'0'+suffix;}
+  },{threshold:0.5}).observe(el);
+});
+
+// ══ TIMELINE DRAG SCROLL ══
+const tl=document.getElementById('tlScroll');
+let isDown=false,startX,scrollLeft;
+tl.addEventListener('mousedown',e=>{isDown=true;tl.style.cursor='grabbing';startX=e.pageX-tl.offsetLeft;scrollLeft=tl.scrollLeft});
+tl.addEventListener('mouseleave',()=>{isDown=false;tl.style.cursor='grab'});
+tl.addEventListener('mouseup',()=>{isDown=false;tl.style.cursor='grab'});
+tl.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();const x=e.pageX-tl.offsetLeft;tl.scrollLeft=scrollLeft-(x-startX)*1.5});
+tl.style.cursor='grab';
+
+// ══ CONFETTI ══
+const cvs=document.getElementById('confetti'),ctx=cvs.getContext('2d');
+cvs.width=innerWidth;cvs.height=innerHeight;
+window.addEventListener('resize',()=>{cvs.width=innerWidth;cvs.height=innerHeight});
+const colors=['#FF5C35','#F5C842','#52B788','#FFCBA4','#0D9488','#fff','#12082A'];
+let pieces=[];
+function burst(){
+  for(let i=0;i<180;i++)pieces.push({
+    x:innerWidth*.5+innerWidth*.3*(Math.random()-.5),y:innerHeight*.4,
+    w:Math.random()*11+5,h:Math.random()*6+4,
+    color:colors[Math.floor(Math.random()*colors.length)],
+    vx:(Math.random()-.5)*9,vy:Math.random()*-14-4,
+    angle:Math.random()*360,spin:(Math.random()-.5)*10,
+    gravity:.45,life:1,drag:.98
+  });
+  animConf();
+}
+function animConf(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  pieces=pieces.filter(p=>p.life>.01);
+  pieces.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;p.vx*=p.drag;p.angle+=p.spin;
+    if(p.y>cvs.height+20)p.life=0; else p.life-=.008;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle*Math.PI/180);
+    ctx.fillStyle=p.color;ctx.globalAlpha=p.life;
+    ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+  });
+  if(pieces.length)requestAnimationFrame(animConf);
+}
+
+// ══ PLEDGE ══
+const initP=["I will speak up when women's ideas are dismissed in meetings.","I will support women-owned businesses in my community.","I will teach my children that there are no limits based on gender."];
+let pledges=[...initP];
+function renderPledges(){
+  document.getElementById('pledgeList').innerHTML=pledges.map(p=>`<div class="pledge-item">✦ ${p}</div>`).join('');
+  document.getElementById('pledgeNum').textContent=pledges.length;
+}
+function addPledge(){
+  const inp=document.getElementById('pledgeInput'),txt=inp.value.trim();
+  if(!txt)return;
+  pledges.unshift(txt);inp.value='';
+  renderPledges();burst();
+}
+document.getElementById('pledgeBtn').addEventListener('click',addPledge);
+document.getElementById('pledgeInput').addEventListener('keydown',e=>{if(e.key==='Enter')addPledge()});
+renderPledges();
+
+// ══════════════════════════════════
+// 1. CINEMATIC PRELOADER
+// ══════════════════════════════════
+(function(){
+  document.body.style.overflow = 'hidden';
+  // All animation is CSS-driven — hide after 2.8s
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hide');
+    document.body.style.overflow = '';
+  }, 2800);
+})();
+
+// ══════════════════════════════════
+// 2. SCROLL PROGRESS BAR
+// ══════════════════════════════════
+const scrollBarEl = document.getElementById('scrollBar');
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  scrollBarEl.style.width = (scrollY / max * 100) + '%';
+}, { passive: true });
+
+// ══════════════════════════════════
+// 3. HERO PARALLAX ON SCROLL
+// ══════════════════════════════════
+const orb1 = document.querySelector('.orb1');
+const orb2 = document.querySelector('.orb2');
+const orb3 = document.querySelector('.orb3');
+const heroContent = document.querySelector('.hero-content');
+window.addEventListener('scroll', () => {
+  const y = scrollY;
+  if(y < innerHeight * 1.5) {
+    if(orb1) orb1.style.transform = `translateY(${y * 0.18}px)`;
+    if(orb2) orb2.style.transform = `translateY(${y * -0.12}px)`;
+    if(orb3) orb3.style.transform = `translateY(${y * 0.25}px)`;
+    if(heroContent) heroContent.style.transform = `translateY(${y * 0.08}px)`;
+  }
+}, { passive: true });
+
+// ══════════════════════════════════
+// 4. 3D TILT ON HOVER (card element)
+//    Flip is CSS-driven on .flip-inner — no conflict!
+// ══════════════════════════════════
+document.querySelectorAll('.flip-card').forEach(card => {
+  // Add "hover" hint badge on front
+  const hint = document.createElement('div');
+  hint.className = 'flip-hint';
+  hint.textContent = 'Hover to reveal';
+  card.querySelector('.flip-front').appendChild(hint);
+
+  // MOUSEMOVE → tilt the outer .flip-card (perspective on card, flip on inner — different elements)
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const rx = ((e.clientY - rect.top  - rect.height/2) / (rect.height/2)) * -6;
+    const ry = ((e.clientX - rect.left - rect.width /2) / (rect.width /2)) *  6;
+    // Only tilt during entry phase (first 200ms of hover), not while flipped
+    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ══════════════════════════════════
+// 5. TYPEWRITER ROTATING QUOTES
+// ══════════════════════════════════
+const quotes = [
+  { text: "There is no limit to what we, as women, can accomplish.", author: "— Michelle Obama" },
+  { text: "A woman is like a tea bag — you never know how strong she is until she's in hot water.", author: "— Eleanor Roosevelt" },
+  { text: "I am no longer accepting the things I cannot change. I am changing the things I cannot accept.", author: "— Angela Davis" },
+  { text: "One child, one teacher, one book, one pen can change the world.", author: "— Malala Yousafzai" },
+  { text: "The most courageous act is still to think for yourself. Aloud.", author: "— Coco Chanel" },
+  { text: "Nothing in life is to be feared, it is only to be understood.", author: "— Marie Curie" },
+];
+const twText   = document.getElementById('twText');
+const twAuthor = document.getElementById('twAuthor');
+let qIdx = 0, charIdx = 0, isDeleting = false, twTimer;
+
+function typeWriter() {
+  const q = quotes[qIdx];
+  const full = q.text;
+
+  if (!isDeleting) {
+    twText.textContent = full.slice(0, charIdx + 1);
+    charIdx++;
+    if (charIdx === full.length) {
+      // show author, pause then delete
+      twAuthor.style.opacity = '1';
+      twAuthor.textContent = q.author;
+      twTimer = setTimeout(() => { isDeleting = true; typeWriter(); }, 2800);
+      return;
+    }
+  } else {
+    twText.textContent = full.slice(0, charIdx - 1);
+    charIdx--;
+    if (charIdx === 0) {
+      isDeleting = false;
+      twAuthor.style.opacity = '0';
+      qIdx = (qIdx + 1) % quotes.length;
+      twTimer = setTimeout(typeWriter, 400);
+      return;
+    }
+  }
+  const speed = isDeleting ? 22 : 38;
+  twTimer = setTimeout(typeWriter, speed);
+}
+// Start typewriter when quote section enters viewport (restarts every time)
+let twStarted = false;
+const twObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    clearTimeout(twTimer);
+    charIdx = 0; isDeleting = false; twStarted = true;
+    typeWriter();
+  } else {
+    clearTimeout(twTimer);
+    twStarted = false;
+    if(twText) twText.textContent = '';
+    if(twAuthor) { twAuthor.textContent = ''; twAuthor.style.opacity = '0'; }
+  }
+}, { threshold: 0.3 });
+const qSection = document.querySelector('.quote-section');
+// Wait for preloader to finish before observing
+setTimeout(() => { if(qSection) twObs.observe(qSection); }, 2600);
+
+</script>
+</body>
+</html>
